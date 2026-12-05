@@ -15,7 +15,7 @@
 
     async function updateNowPlaying() {
         try {
-            const res = await fetch(`now-playing.json?t=${Date.now()}`, { cache: 'no-store' });
+            const res = await fetch(`/now-playing.json?t=${Date.now()}`, { cache: 'no-store' });
             if (!res.ok) return;
 
             const data = await res.json();

@@ -1,3 +1,2 @@
-webhook.php
-now-playing.json
-.well-known/*
+**/now-playing.json
+**/webhook.php

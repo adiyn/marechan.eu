@@ -42,7 +42,7 @@
             <div class="socket" data-slot="R1"></div>
             <div class="socket" data-slot="R2">
     		<div class="mod music-widget" id="mod-music" draggable="true">
-        	    <h3>[ NOW PLAYING ]</h3>
+        	    <h3>[ LISTENING TO ]</h3>
         	    <div class="music-card">
             		<img src="" alt="album cover">
             	    <div class="music-meta">
@@ -58,13 +58,6 @@
         </aside>
     </main>
 
-    <footer class="banners">
-        <div class="centered">
-            
-        </div>
-    </footer>
-
     <script src="assets/script.js"></script>
-    <script src="assets/mods.js"></script>
 </body>
 </html>

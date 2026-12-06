@@ -23,7 +23,7 @@
             if (!np) return;
 
             const isRecent = np.updated_at && (Date.now() / 1000 - np.updated_at) < ACTIVE_WINDOW_SEC;
-            headerEl.textContent = (np.is_playing && isRecent) ? '[ NOW PLAYING ]' : '[ LAST PLAYED ]';
+            headerEl.textContent = (np.is_playing && isRecent) ? '[ LISTENING TO ]' : '[ LAST PLAYED ]';
 
             if (np.cover) {
                 coverEl.src = np.cover;

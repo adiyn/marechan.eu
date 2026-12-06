@@ -10,7 +10,7 @@
     const albumEl = widget.querySelector('.music-meta .album');
     const countEl = widget.querySelector('.music-count');
 
-    const POLL_MS = 15000;
+    const POLL_MS = 500;
     const ACTIVE_WINDOW_SEC = 900;
 
     async function updateNowPlaying() {

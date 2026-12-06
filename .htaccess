@@ -1,13 +1,13 @@
 Options +FollowSymLinks -Indexes
 ErrorDocument 404 /error/404.php
-# Bloquer l'accès à tous les dossiers .git
+# Block access to every .git folder
 RedirectMatch 404 /\.git
 
-# Bloquer l'accès aux fichiers sensibles de BDD et configs
+# Block access to sensitive config and db files
 <FilesMatch "(db\.php|param_connexion\.php|pdo\.php|\.env|\.sql|\.log)$">
     Require all denied
 </FilesMatch>
 
-# Bloquer l'accès au répertoire config
+# Block access to config fodlers
 RewriteEngine On
 RewriteRule ^.*/config/ - [F,L]

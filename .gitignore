@@ -1,2 +1,4 @@
-**/now-playing.json
-**/webhook.php
+# Secrets & runtime data
+config/*
+!config/secrets.example.php
+data/

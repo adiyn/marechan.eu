@@ -11,18 +11,17 @@
     const countEl = widget.querySelector('.music-count');
 
     const ACTIVE_WINDOW_SEC = 900;
-    let lastUpdated = 0;
+    let lastUpdated = null;
     let lastHeaderState = '';
 
     async function updateNowPlaying() {
         try {
-            const res = await fetch(`/now-playing.json?t=${Date.now()}`, { cache: 'no-store' });
+            const res = await fetch(`/now-playing.json`, { cache: 'no-store' });
             if (!res.ok) return;
 
             const data = await res.json();
             const np = data.now_playing;
-
-            if (!np) return;
+	    if (!np) return;
 
             const isRecent = np.updated_at && (Date.now() / 1000 - np.updated_at) < ACTIVE_WINDOW_SEC;
             const currentHeader = (np.is_playing && isRecent) ? '[ LISTENING TO ]' : '[ LAST PLAYED ]';
@@ -39,7 +38,7 @@
                 coverEl.src = np.cover;
                 coverEl.alt = `${np.title || 'track'} cover`;
             } else {
-                coverEl.removeAttribute('src');
+                coverEl.hidden = true;
                 coverEl.alt = '';
             }
 
@@ -55,11 +54,17 @@
             const totalListens = data.total_listens ?? 0;
             countEl.textContent = `track listens: ${trackListens} | total: ${totalListens}`;
         } catch (err) {
-            // clean cosnole
+            console.debug(err);
         }
     }
-
-    updateNowPlaying();
+    document.addEventListener('visibilitychange', () => {
+        if (document.hidden) {
+            // skip
+        } else {
+    	    updateNowPlaying();
+  	}
+    });
+    setInterval(updateNowPlaying, 100);
 })();
 
 /* draggable mods (desktop only) & mobile arrow scroll */

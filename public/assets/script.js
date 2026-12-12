@@ -11,18 +11,29 @@
     const countEl = widget.querySelector('.music-count');
 
     const ACTIVE_WINDOW_SEC = 900;
+    let lastUpdated = 0;
+    let lastHeaderState = '';
 
     async function updateNowPlaying() {
         try {
             const res = await fetch(`/now-playing.json?t=${Date.now()}`, { cache: 'no-store' });
-            if (!res.ok || !res.received) return;
+            if (!res.ok) return;
 
             const data = await res.json();
             const np = data.now_playing;
+
             if (!np) return;
 
             const isRecent = np.updated_at && (Date.now() / 1000 - np.updated_at) < ACTIVE_WINDOW_SEC;
-            headerEl.textContent = (np.is_playing && isRecent) ? '[ LISTENING TO ]' : '[ LAST PLAYED ]';
+            const currentHeader = (np.is_playing && isRecent) ? '[ LISTENING TO ]' : '[ LAST PLAYED ]';
+
+            if (currentHeader !== lastHeaderState) {
+                headerEl.textContent = currentHeader;
+                lastHeaderState = currentHeader;
+            }
+
+            if (np.updated_at === lastUpdated) return;
+            lastUpdated = np.updated_at;
 
             if (np.cover) {
                 coverEl.src = np.cover;
@@ -34,12 +45,6 @@
 
             titleEl.textContent = np.title || 'Unknown';
             titleEl.title = np.title || '';
-            if (np.url) {
-                titleEl.href = np.url;
-            } else {
-                titleEl.removeAttribute('href');
-            }
-
             artistEl.textContent = np.artist || 'Unknown';
             artistEl.title = np.artist || '';
 
@@ -50,7 +55,7 @@
             const totalListens = data.total_listens ?? 0;
             countEl.textContent = `track listens: ${trackListens} | total: ${totalListens}`;
         } catch (err) {
-            console.error('Failed to fetch now-playing.json:', err);
+            // clean cosnole
         }
     }
 

@@ -46,7 +46,7 @@
         	    <div class="music-card">
             		<img src="" alt="album cover">
             	    <div class="music-meta">
-                	<a href="#" target="_blank" rel="noopener noreferrer">Loading...</a>
+                	<a href="https://watchbutdonotlearn.github.io/" target="_blank" rel="noopener noreferrer">Loading...</a>
                 	<span class="artist">-</span>
                 	<span class="album">-</span>
             	    </div>

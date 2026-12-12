@@ -22,7 +22,7 @@
 
             <h2>web apps</h2>
             <ul class="webApps projects">
-                <li><a href="https://webdows98.marechan.eu">Webdows98 (wip)</a></li>
+                <li><a href="https://webdows98.marechan.eu">Webdows98 (wip - dev paused)</a></li>
                 <li><a href="https://anime.marechan.eu/">AnimeRequester</a></li>
                 <li><span class="soon">Viking Transport (soon)</span></li>
                 <li><a href="https://chan.marechan.eu">marechan</a></li>

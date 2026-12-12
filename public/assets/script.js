@@ -10,13 +10,12 @@
     const albumEl = widget.querySelector('.music-meta .album');
     const countEl = widget.querySelector('.music-count');
 
-    const POLL_MS = 500;
     const ACTIVE_WINDOW_SEC = 900;
 
     async function updateNowPlaying() {
         try {
             const res = await fetch(`/now-playing.json?t=${Date.now()}`, { cache: 'no-store' });
-            if (!res.ok) return;
+            if (!res.ok || !res.received) return;
 
             const data = await res.json();
             const np = data.now_playing;
@@ -56,7 +55,6 @@
     }
 
     updateNowPlaying();
-    setInterval(updateNowPlaying, POLL_MS);
 })();
 
 /* draggable mods (desktop only) & mobile arrow scroll */

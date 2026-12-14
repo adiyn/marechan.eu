@@ -46,12 +46,12 @@
         	    <div class="music-card">
             		<img src="" alt="album cover">
             	    <div class="music-meta">
-                	<a href="https://watchbutdonotlearn.github.io/" target="_blank" rel="noopener noreferrer">Loading...</a>
-                	<span class="artist">-</span>
-                	<span class="album">-</span>
+                	<a href="https://watchbutdonotlearn.github.io/" target="_blank" rel="noopener noreferrer">someone fucked up</a>
+                	<span class="artist">???</span>
+                	<span class="album">???</span>
             	    </div>
         	</div>
-        	<div class="music-count">track listens: - | total: -</div>
+        	<div class="music-count">track listens: ? | total: ?</div>
     		</div>
 	    </div>
             <div class="socket" data-slot="R3"></div>

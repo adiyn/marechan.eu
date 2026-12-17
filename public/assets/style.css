@@ -8,18 +8,18 @@ body {
     flex-direction: column;
     justify-content: space-between;
     min-height: 100vh;
+    min-width: 100vw;
     margin: 0;
     padding: 4vh 4vw;
-    background: #0a0a0a;
+    background: #000;
     color: #fff;
     font-family: monospace;
-    font-size: 15px;
+    font-size: 17px;
     overflow-x: hidden;
 }
 
 a {
-    color: #5af;
-    text-decoration: none;
+    color: #e40097;
 }
 
 a:hover {
@@ -49,16 +49,47 @@ ul {
     margin: 0 0 1em;
 }
 
+/**
+* css grainy blob inspired by 
+* Ana Tudor - https://codepen.io/thebabydino/pen/GRBrWeY
+*/
+.magical-blobs-container {
+	position: absolute;
+	top: 25vh;
+        place-self: center;
+        filter: blur(80px) url(#grainy-blur);
+        will-change: transform;
+	translate: -50% 0;
+}
+
+.magical-blobs {
+        padding: min(45vmin, 10em);
+        border-radius: 50%;
+        background: conic-gradient(purple, orange, teal, purple);
+        
+        animation: blob-wander 18s ease-in-out infinite alternate;
+        will-change: transform;
+}
+
+.orbit-wrapper {
+  animation: spin 18s linear infinite;
+}
+.blob {
+  transform: translateX(20vmin); /* rayon de l'orbite */
+  animation: spin 18s linear infinite reverse; /* contre-rotation */
+}
+@keyframes spin {
+  to { rotate: 360deg; } /* ou transform: rotate(360deg) */
+}
+
 /* layout & optical centering */
 .hud-wrap {
     display: grid;
     grid-template-columns: minmax(290px, 340px) auto minmax(290px, 340px);
     align-items: center;
-    justify-content: center;
     gap: clamp(2rem, 5vw, 5rem);
     width: 100%;
-    max-width: 1360px;
-    margin: auto;
+    justify-content: space-around;
     flex: 1;
 }
 
@@ -86,9 +117,10 @@ ul {
 }
 
 .socket {
-    min-height: 118px;
-    border: 1px dashed #222;
-    background: transparent;
+    z-index:9999;
+    min-height: 150px;
+    border: 1px dashed #e40097;
+    background-color: #000;
     display: flex;
     align-items: stretch;
 }
@@ -106,14 +138,14 @@ ul {
 }
 
 .socket.drag-over {
-    border: 1px solid #666;
-    background: #141414;
+    border: 1px solid #320001;
+    background: #ac0034;
 }
 
 /* draggable mod */
 .mod {
     width: 100%;
-    border: 1px solid #2a2a2a;
+    border: 1px solid #e40097;
     background: #111;
     padding: 1.1em;
     cursor: grab;

@@ -2,3 +2,4 @@
 config/*
 !config/secrets.example.php
 data/
+public/now-playing.json

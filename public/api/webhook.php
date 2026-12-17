@@ -9,30 +9,19 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     exit('Method Not Allowed');
 }
 
-$receivedKey = $_POST['token'] ?? NULL;
+$receivedKey = $_GET['token'] ?? NULL;
 
 if (!is_string($receivedKey)) {
     http_response_code(400);
     exit('Invalid format');
 }
 
-if (!isset($receivedKey) {
-    http_response_code(403);
-    exit('Missing token');
-}
-
-foreach ($secrets as $source) {
+foreach ($secrets as $name => $source) {
     if (isset($source['key']) && hash_equals($source['key'], $receivedKey)) {
         $isValid = true;
-	$type = $source;
+	$type = $name;
         break;
     }
-}
-
-$payload = json_decode($raw, true);
-if (!is_array($payload)) {
-    http_response_code(400);
-    exit('Invalid JSON');
 }
 
 $raw = file_get_contents('php://input');
@@ -43,7 +32,7 @@ if (!is_array($payload)) {
 }
 
 if ($type === 'music') {
-    require_once __DIR__ . '/../../src/music/music.php';
+    require_once __DIR__ . '/../../src/activity/music.php';
     musicHandlePayload($payload);
 }
 

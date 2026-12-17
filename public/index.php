@@ -7,6 +7,24 @@
     <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
+    <svg width="0" height="0" style="position:absolute">
+  	<!-- expand filter area from default 120% of each dimension to 400% -->
+  	<filter id="grainy-blur">
+  	    <!-- blur source -->
+  	    <feGaussianBlur in="SourceGraphic" stdDeviation="80" result="blur"/>
+
+  	    <!-- generate noise on the entire zone -->
+  	    <feTurbulence type="fractalNoise" baseFrequency="0.6"
+                numOctaves="3" stitchTiles="stitch" result="noise"/>
+ 	    <feColorMatrix in="noise" type="saturate" values="0" result="mono"/>
+
+  	    <!-- apply -->
+  	    <feComposite in="mono" in2="blur" operator="in"/>
+	</filter>
+    </svg>
+    <div class="magical-blobs-container orbit-wrapper">
+	<div class="magical-blobs blob"></div>
+    </div>
     <main class="hud-wrap">
         <!-- Left Side Mods -->
         <aside class="socket-col left-col" aria-label="Left module slots">

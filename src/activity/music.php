@@ -1,6 +1,6 @@
 <?php
-declare(sctrict_types=1);
-function musicHandlePayload(array : $payload): void {
+declare(strict_types=1);
+function musicHandlePayload(array $payload): void {
 $event     = $payload['eventName'] ?? '';
 $data      = $payload['data'] ?? [];
 $song      = $data['song'] ?? [];

@@ -11,21 +11,39 @@
     const countEl = widget.querySelector('.music-count');
 
     const ACTIVE_WINDOW_SEC = 900;
+    const FAST_POLL_MS = 3000;
+    const SLOW_POLL_MS = 15000;
+
     let lastUpdated = null;
     let lastHeaderState = '';
+    let timerId = null;
+
+    function scheduleNext(delay) {
+        clearTimeout(timerId);
+        if (!document.hidden) {
+            timerId = setTimeout(updateNowPlaying, delay);
+        }
+    }
 
     async function updateNowPlaying() {
+        if (document.hidden) return;
+
+        let nextDelay = SLOW_POLL_MS;
+
         try {
-            const res = await fetch(`/now-playing.json`, { cache: 'no-store' });
+            const res = await fetch('/now-playing.json', { cache: 'no-cache' });
             if (!res.ok) return;
 
             const data = await res.json();
             const np = data.now_playing;
-	    if (!np) return;
+            if (!np) return;
 
-            const isRecent = np.updated_at && (Date.now() / 1000 - np.updated_at) < ACTIVE_WINDOW_SEC;
-            const currentHeader = (np.is_playing && isRecent) ? '[ LISTENING TO ]' : '[ LAST PLAYED ]';
+            const isRecent = Boolean(np.updated_at) && (Date.now() / 1000 - np.updated_at) < ACTIVE_WINDOW_SEC;
+            const isLive = Boolean(np.is_playing) && isRecent;
 
+            nextDelay = isLive ? FAST_POLL_MS : SLOW_POLL_MS;
+
+            const currentHeader = isLive ? '[ LISTENING TO ]' : '[ LAST PLAYED ]';
             if (currentHeader !== lastHeaderState) {
                 headerEl.textContent = currentHeader;
                 lastHeaderState = currentHeader;
@@ -37,13 +55,21 @@
             if (np.cover) {
                 coverEl.src = np.cover;
                 coverEl.alt = `${np.title || 'track'} cover`;
+                coverEl.hidden = false;
             } else {
                 coverEl.hidden = true;
+                coverEl.removeAttribute('src');
                 coverEl.alt = '';
             }
 
             titleEl.textContent = np.title || 'Unknown';
             titleEl.title = np.title || '';
+            if (np.url) {
+                titleEl.href = np.url;
+            } else {
+                titleEl.removeAttribute('href');
+            }
+
             artistEl.textContent = np.artist || 'Unknown';
             artistEl.title = np.artist || '';
 
@@ -54,17 +80,21 @@
             const totalListens = data.total_listens ?? 0;
             countEl.textContent = `track listens: ${trackListens} | total: ${totalListens}`;
         } catch (err) {
-            console.debug(err);
+            console.debug('Music widget error:', err);
+        } finally {
+            scheduleNext(nextDelay);
         }
     }
+
     document.addEventListener('visibilitychange', () => {
         if (document.hidden) {
-            // skip
+            clearTimeout(timerId);
         } else {
-    	    updateNowPlaying();
-  	}
+            updateNowPlaying();
+        }
     });
-    setInterval(updateNowPlaying, 100);
+
+    updateNowPlaying();
 })();
 
 /* draggable mods (desktop only) & mobile arrow scroll */

@@ -19,7 +19,7 @@ body {
 }
 
 a {
-    color: #e40097;
+    color: #ff3bb5;
 }
 
 a:hover {
@@ -49,38 +49,98 @@ ul {
     margin: 0 0 1em;
 }
 
-/**
-* css grainy blob inspired by 
-* Ana Tudor - https://codepen.io/thebabydino/pen/GRBrWeY
-*/
-.magical-blobs-container {
-	position: absolute;
-	top: 25vh;
-        place-self: center;
-        filter: blur(80px) url(#grainy-blur);
-        will-change: transform;
-	translate: -50% 0;
+/* flaoting lights */
+.hud-wrap {
+    position: relative;
+    z-index: 1;
 }
 
-.magical-blobs {
-        padding: min(45vmin, 10em);
-        border-radius: 50%;
-        background: conic-gradient(purple, orange, teal, purple);
-        
-        animation: blob-wander 18s ease-in-out infinite alternate;
-        will-change: transform;
+.bg-lights {
+    position: fixed;
+    inset: 0;
+    overflow: clip;
+    z-index: 0;
+    background: #000;
+    pointer-events: none;
+    isolation: isolate;
 }
 
-.orbit-wrapper {
-  animation: spin 18s linear infinite;
+/* floating blobs :p */
+.blob-1 {
+    position: absolute;
+    width: 82vmax;
+    height: 82vmax;
+    top: -22vmax;
+    left: -15vmax;
+    background: radial-gradient(
+        circle,
+        rgba(45, 38, 175, 0.48) 0%,
+        rgba(45, 38, 175, 0.16) 40%,
+        transparent 68%
+    );
+    animation: drift-1 22s ease-in-out infinite alternate;
 }
-.blob {
-  transform: translateX(20vmin); /* rayon de l'orbite */
-  animation: spin 18s linear infinite reverse; /* contre-rotation */
+
+.blob-2 {
+    position: absolute;
+    width: 78vmax;
+    height: 78vmax;
+    bottom: -24vmax;
+    right: -14vmax;
+    background: radial-gradient(
+        circle,
+        rgba(105, 25, 195, 0.44) 0%,
+        rgba(105, 25, 195, 0.14) 40%,
+        transparent 68%
+    );
+    animation: drift-2 26s ease-in-out infinite alternate;
 }
-@keyframes spin {
-  to { rotate: 360deg; } /* ou transform: rotate(360deg) */
+
+.blob-3 {
+    position: absolute;
+    width: 72vmax;
+    height: 72vmax;
+    top: 15vh;
+    left: 20vw;
+    background: radial-gradient(
+        circle,
+        rgba(170, 18, 120, 0.30) 0%,
+        rgba(170, 18, 120, 0.09) 40%,
+        transparent 68%
+    );
+    animation: drift-3 19s ease-in-out infinite alternate;
 }
+
+/* film grain */
+.bg-grain {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    opacity: 0.2;
+    mix-blend-mode: overlay;
+    background-repeat: repeat;
+    pointer-events: none;
+}
+
+
+@keyframes drift-1 {
+    0%   { transform: translate3d(0, 0, 0) scale(1); }
+    50%  { transform: translate3d(22vw, 15vh, 0) scale(1.12); }
+    100% { transform: translate3d(10vw, 28vh, 0) scale(0.95); }
+}
+
+@keyframes drift-2 {
+    0%   { transform: translate3d(0, 0, 0) scale(1); }
+    50%  { transform: translate3d(-24vw, -12vh, 0) scale(1.1); }
+    100% { transform: translate3d(-12vw, -25vh, 0) scale(0.92); }
+}
+
+@keyframes drift-3 {
+    0%   { transform: translate3d(0, 0, 0) scale(1); }
+    50%  { transform: translate3d(-18vw, 16vh, 0) scale(0.9); }
+    100% { transform: translate3d(16vw, -14vh, 0) scale(1.1); }
+}
+
 
 /* layout & optical centering */
 .hud-wrap {
@@ -94,6 +154,7 @@ ul {
 }
 
 .core-container {
+    text-shadow: 0 1px 12px rgba(0, 0, 0, 0.9);
     width: fit-content;
     text-align: left;
     transform: translateX(-8px);
@@ -133,7 +194,7 @@ ul {
     content: "[ empty ]";
     margin: auto;
     font-size: 0.8rem;
-    color: #333;
+    color: #b00b69;
     pointer-events: none;
 }
 

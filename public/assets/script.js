@@ -207,3 +207,28 @@
     syncDraggable();
     window.addEventListener('resize', syncDraggable);
 })();
+
+/* noise for blobs of light */
+(() => {
+    const grain = document.querySelector('.bg-grain');
+    if (!grain) return;
+
+    const size = 300;
+    const dpr = Math.min(Math.round(window.devicePixelRatio || 1), 3);
+    const canvas = document.createElement('canvas');
+    canvas.width = canvas.height = size;
+    const ctx = canvas.getContext('2d');
+    const img = ctx.createImageData(size, size);
+    const data = img.data;
+
+    for (let i = 0; i < data.length; i += 4) {
+        const v = (Math.random() * 255) | 0;
+        data[i] = data[i + 1] = data[i + 2] = v;
+        data[i + 3] = 255;
+    }
+
+    ctx.putImageData(img, 0, 0);
+    grain.style.backgroundImage = `url(${canvas.toDataURL('image/png')})`;
+    grain.style.backgroundSize = `${size / dpr}px ${size / dpr}px`;
+})();
+

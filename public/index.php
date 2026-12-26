@@ -7,20 +7,13 @@
     <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
-    <svg width="0" height="0" style="position:absolute">
-  	<!-- expand filter area from default 120% of each dimension to 400% -->
-  	<filter id="grainy-blur">
-  	    <!-- blur source -->
-  	    <feGaussianBlur in="SourceGraphic" stdDeviation="80" result="blur"/>
+    <div class="bg-lights" aria-hidden="true">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+        <div class="bg-grain"></div>
+    </div>
 
-  	    <!-- generate noise on the entire zone -->
-  	    <feTurbulence type="fractalNoise" baseFrequency="0.6"
-                numOctaves="3" stitchTiles="stitch" result="noise"/>
- 	    <feColorMatrix in="noise" type="saturate" values="0" result="mono"/>
-
-  	    <!-- apply -->
-  	    <feComposite in="mono" in2="blur" operator="in"/>
-	</filter>
     </svg>
     <div class="magical-blobs-container orbit-wrapper">
 	<div class="magical-blobs blob"></div>
@@ -44,6 +37,7 @@
                 <li><a href="https://anime.marechan.eu/">AnimeRequester</a></li>
                 <li><span class="soon">Viking Transport (soon)</span></li>
                 <li><a href="https://chan.marechan.eu">marechan</a></li>
+		<li><a href="https://mc.marechan.eu">Mincraft Server (whitelist only)</a></li>
             </ul>
 
             <h2>other projects</h2>

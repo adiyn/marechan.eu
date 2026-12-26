@@ -231,4 +231,3 @@
     grain.style.backgroundImage = `url(${canvas.toDataURL('image/png')})`;
     grain.style.backgroundSize = `${size / dpr}px ${size / dpr}px`;
 })();
-
